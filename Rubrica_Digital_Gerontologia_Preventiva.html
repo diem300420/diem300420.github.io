@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rúbrica Digital - Práctica de Gerontología Preventiva</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7f8;margin:0;padding:30px;color:#333}
+.container{max-width:1000px;margin:auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+h1{color:#2d6a4f}
+h2{color:#1b4332}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{border:1px solid #ccc;padding:12px;vertical-align:top}
+th{background:#d8f3dc}
+select{width:100%;padding:8px}
+.result{margin-top:25px;padding:20px;background:#eef7f0;border-radius:10px}
+button{padding:12px 18px;background:#2d6a4f;color:white;border:none;border-radius:8px;cursor:pointer}
+textarea{width:100%;height:120px}
+.small{font-size:.9em;color:#666}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Rúbrica Analítica Digital</h1>
+<p><strong>Asignatura:</strong> Práctica de Gerontología Preventiva</p>
+<p><strong>Reto activo:</strong> Primer contacto: construyendo confianza para promover un envejecimiento saludable.</p>
+
+<h2>Evaluación</h2>
+
+<table>
+<tr>
+<th>Criterio</th>
+<th>Selecciona el nivel</th>
+</tr>
+
+<tr>
+<td><strong>1. Fundamentación científica</strong><br><span class="small">Uso de literatura y conceptos de rapport, comunicación y envejecimiento saludable.</span></td>
+<td>
+<select id="c1">
+<option value="0">Seleccione...</option>
+<option value="3">Avanzado (3)</option>
+<option value="2">En desarrollo (2)</option>
+<option value="1">Inicial (1)</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td><strong>2. Diseño de la estrategia</strong><br><span class="small">Pertinencia, ética y adaptación al contexto comunitario.</span></td>
+<td>
+<select id="c2">
+<option value="0">Seleccione...</option>
+<option value="3">Avanzado (3)</option>
+<option value="2">En desarrollo (2)</option>
+<option value="1">Inicial (1)</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td><strong>3. Simulación del primer contacto</strong><br><span class="small">Comunicación verbal, no verbal, escucha activa y establecimiento del rapport.</span></td>
+<td>
+<select id="c3">
+<option value="0">Seleccione...</option>
+<option value="3">Avanzado (3)</option>
+<option value="2">En desarrollo (2)</option>
+<option value="1">Inicial (1)</option>
+</select>
+</td>
+</tr>
+
+</table>
+
+<p style="margin-top:20px;"><strong>Retroalimentación cualitativa</strong></p>
+<textarea id="comentarios" placeholder="Escriba aquí observaciones específicas para favorecer el aprendizaje..."></textarea>
+
+<br><br>
+
+<button onclick="calcular()">Generar resultado</button>
+<button onclick="window.print()">Imprimir / Guardar como PDF</button>
+
+<div id="salida" class="result" style="display:none"></div>
+
+</div>
+
+<script>
+function calcular(){
+
+let a=parseInt(document.getElementById("c1").value);
+let b=parseInt(document.getElementById("c2").value);
+let c=parseInt(document.getElementById("c3").value);
+
+if(a==0||b==0||c==0){
+alert("Debe evaluar los tres criterios.");
+return;
+}
+
+let total=a+b+c;
+
+let nivel="";
+let mensaje="";
+
+if(total>=8){
+nivel="Desempeño sobresaliente";
+mensaje="El estudiante demuestra dominio de las competencias necesarias para establecer un primer contacto profesional con personas mayores.";
+}
+else if(total>=6){
+nivel="Desempeño satisfactorio";
+mensaje="El estudiante evidencia competencias adecuadas, aunque requiere fortalecer algunos aspectos para optimizar su intervención.";
+}
+else{
+nivel="Desempeño inicial";
+mensaje="Se recomienda revisar nuevamente la fundamentación teórica y practicar las habilidades comunicativas antes de realizar la intervención comunitaria.";
+}
+
+document.getElementById("salida").style.display="block";
+document.getElementById("salida").innerHTML=
+"<h2>Resultado</h2>"+
+"<p><strong>Puntuación:</strong> "+total+" / 9</p>"+
+"<p><strong>Nivel:</strong> "+nivel+"</p>"+
+"<p>"+mensaje+"</p>"+
+"<hr><strong>Retroalimentación del docente</strong><br>"+document.getElementById("comentarios").value;
+}
+</script>
+
+</body>
+</html>
